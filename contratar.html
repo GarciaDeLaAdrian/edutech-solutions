@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contratar | EduTech Solutions</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/contratar.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo">
+        <img src="img/logo-horizontal.svg" alt="EduTech Solutions" />
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="planes.html" class="activo">Planes</a></li>
+          <li><a href="casos.html">Casos de éxito</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="contacto.html?motivo=solicitud-demo" class="boton">Solicitar demo</a>
+    </header>
+    <main>
+      <nav class="migas">
+        <a href="index.html">Inicio</a> &gt;
+        <a href="planes.html">Planes</a> &gt; Contratar
+      </nav>
+      <section class="intro">
+        <h1>Contratar plan</h1>
+        <p>Completa los datos de tu centro y confirma la contratación</p>
+      </section>
+      <section class="columnas">
+        <form id="form-contratar" class="formulario" novalidate>
+          <h2 class="completo">Datos del centro</h2>
+          <div class="campo completo">
+            <label for="centro">Nombre del centro</label>
+            <input type="text" id="centro" name="centro" required />
+          </div>
+          <div class="campo">
+            <label for="tipo">Tipo de centro</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecciona el tipo de centro</option>
+              <option value="colegio">Colegio (Infantil y Primaria)</option>
+              <option value="instituto">Instituto (ESO y Bachillerato)</option>
+              <option value="fp">Centro de Formación Profesional</option>
+              <option value="universidad">Universidad</option>
+              <option value="academia">
+                Academia o centro de formación privado
+              </option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cif">CIF</label>
+            <input type="text" id="cif" name="cif" required />
+          </div>
+          <div class="campo">
+            <label for="usuarios">Nº aproximado de usuarios</label>
+            <input type="number" id="usuarios" name="usuarios" min="1" required/>
+          </div>
+          <div class="campo">
+            <label for="plataforma">Plataforma</label>
+            <select id="plataforma" name="plataforma" required>
+              <option value="">Selecciona la plataforma</option>
+              <option value="moodle">Moodle</option>
+              <option value="classroom">Google Classroom</option>
+              <option value="teams">Microsoft Teams</option>
+              <option value="canvas">Canvas</option>
+              <option value="blackboard">Blackboard</option>
+              <option value="no-lo-se">Aún no lo sé</option>
+            </select>
+          </div>
+          <h2 class="completo">Persona de contacto</h2>
+          <div class="campo">
+            <label for="nombre">Nombre y apellidos</label>
+            <input type="text" id="nombre" name="nombre" required />
+          </div>
+          <div class="campo">
+            <label for="cargo">Cargo</label>
+            <input type="text" id="cargo" name="cargo" />
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" required />
+          </div>
+
+          <h2 class="completo">Forma de pago</h2>
+          <div class="campo-check completo">
+            <input
+              type="radio"
+              id="domiciliacion"
+              name="pago"
+              value="domiciliacion"
+            />
+            <label for="domiciliacion">Domiciliación bancaria</label>
+            <input
+              type="radio"
+              id="transferencia"
+              name="pago"
+              value="transferencia"
+            />
+            <label for="transferencia">Transferencia</label>
+          </div>
+        </form>
+        <aside>
+          <div class="resumen">
+            <h2>Resumen del pedido</h2>
+            <div class="resumen-plan">
+              <strong id="nombre-plan">Plan Profesional</strong>
+              <a href="planes.html">Cambiar plan</a>
+            </div>
+            <p class="linea">Precio mensual <span id="precio">99,00 €</span></p>
+            <p class="linea">IVA (21 %) <span id="iva">20,79 €</span></p>
+            <p class="linea total">
+              Total al mes <span id="total">119,79 €</span>
+            </p>
+
+            <div class="campo-check">
+              <input
+                type="checkbox"
+                id="condiciones"
+                name="condiciones"
+                form="form-contratar"
+              />
+              <label for="condiciones"
+                >Acepto las condiciones de contratación y la política de
+                privacidad</label
+              >
+            </div>
+            <button type="submit" class="boton" form="form-contratar">
+              Confirmar contratación
+            </button>
+            <p id="aviso"></p>
+          </div>
+          <p><a href="faq.html">¿Dudas? Ver preguntas frecuentes</a></p>
+        </aside>
+      </section>
+    </main>
+    <footer>
+      <nav>
+        <ul>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="faq.html">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 EduTech Solutions · Ejercicio académico de 2º DAW (DIW)</p>
+      <div class="redes">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener"
+          ><img src="img/iconos/linkedin.svg" alt="LinkedIn"
+        /></a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener"
+          ><img src="img/iconos/facebook.svg" alt="Facebook"
+        /></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener"
+          ><img src="img/iconos/youtube.svg" alt="YouTube"
+        /></a>
+      </div>
+    </footer>
+  </body>
+</html>
