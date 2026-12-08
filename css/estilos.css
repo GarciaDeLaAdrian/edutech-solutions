@@ -1,5 +1,5 @@
 /* ===== GENERAL ===== */
-:root {
+:root { /* variables con los colores de la guía de estilo; se usan con var(--nombre) */
   --azul: #336699;
   --verde: #009966;
   --texto: #333333;
@@ -12,25 +12,25 @@
   --gris-claro: #f2f2f2;
 }
 
-body {
+body { /* estilo base de toda la página: tipografía Inter, fondo y color del texto */
   font-family: "Inter", sans-serif;
   background-color: var(--blanco);
   color: var(--texto);
   margin: 0;
 }
 
-h1 {
+h1 { /* tamaño de los títulos principales */
   font-size: 40px;
   font-weight: 700;
 }
 
-h2 {
+h2 { /* tamaño de los títulos de sección */
   font-size: 32px;
   font-weight: 700;
 }
 
 /* ===== CABECERA ===== */
-header {
+header { /* cabecera: logo, menú y botón en una fila (flexbox) */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,11 +38,11 @@ header {
   border-bottom: 1px solid var(--gris-borde);
 }
 
-.logo img {
+.logo img { /* altura del logotipo */
   height: 56px;
 }
 
-nav ul {
+nav ul { /* menú: quita las viñetas y pone los enlaces en fila */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -50,33 +50,33 @@ nav ul {
   gap: 24px;
 }
 
-nav a {
+nav a { /* enlaces del menú sin subrayado */
   text-decoration: none;
   color: var(--texto);
   font-weight: 600;
 }
 
-nav a.activo {
+nav a.activo { /* enlace de la página en la que estás: azul y subrayado */
   color: var(--azul);
   border-bottom: 2px solid var(--azul);
 }
 
 /* ===== BOTONES ===== */
-.boton {
+.boton { /* botón principal (naranja), p. ej. Solicitar demo */
   background-color: var(--acento);
   text-decoration: none;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 700;
   color: var(--texto);
-  display: inline-block;
+  display: inline-block; /* inline-block para que el margen y el relleno funcionen bien */
 }
 
-.boton:hover {
+.boton:hover { /* al pasar el ratón el botón se oscurece un poco */
   filter: brightness(0.9);
 }
 
-.boton-secundario {
+.boton-secundario { /* botón secundario: fondo transparente y borde azul */
   background-color: transparent;
   text-decoration: none;
   padding: 12px 24px;
@@ -90,48 +90,48 @@ nav a.activo {
 }
 
 /* ===== INICIO ===== */
-.hero {
+.hero { /* portada: texto a la izquierda e imagen a la derecha (flexbox) */
   display: flex;
   gap: 40px;
   padding: 64px 40px;
   align-items: center;
 }
 
-.hero-texto {
+.hero-texto { /* el texto ocupa la mitad del hero */
   flex: 1;
 }
 
-.hero-texto p {
+.hero-texto p { /* párrafo del hero más grande */
   font-size: 20px;
   margin-bottom: 32px;
 }
 
-.imagen-hero {
+.imagen-hero { /* imagen del hero: ocupa la otra mitad */
   flex: 1;
   height: 420px;
-  object-fit: cover;
+  object-fit: cover; /* recorta la imagen para llenar el hueco sin deformarla */
   border-radius: 8px;
 }
 
-.servicios {
+.servicios { /* sección de servicios de la portada, centrada */
   padding: 64px 40px;
   text-align: center;
 }
 
-.tarjetas {
+.tarjetas { /* rejilla de 4 tarjetas iguales (grid) */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
-.tarjeta {
+.tarjeta { /* cada tarjeta: el frente y el dorso se colocan dentro */
   height: 220px;
   position: relative;
 }
 
-.frente,
+.frente, /* frente y dorso: uno encima del otro, ocupando toda la tarjeta */
 .dorso {
-  position: absolute;
+  position: absolute; /* absolute para que las dos caras se superpongan */
   top: 0;
   left: 0;
   width: 100%;
@@ -145,11 +145,11 @@ nav a.activo {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  backface-visibility: hidden;
-  transition: transform 0.5s;
+  backface-visibility: hidden; /* oculta la cara que queda de espaldas al girar */
+  transition: transform 0.5s; /* el giro dura medio segundo */
 }
 
-.icono {
+.icono { /* círculo verde donde va el icono */
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -159,36 +159,36 @@ nav a.activo {
   align-items: center;
 }
 
-.icono img {
+.icono img { /* tamaño del icono dentro del círculo */
   width: 36px;
 }
 
-.frente {
+.frente { /* el frente empieza mirando hacia nosotros (0 grados) */
   transform: perspective(600px) rotateY(0deg);
 }
 
-.dorso {
+.dorso { /* el dorso empieza girado 180 grados (de espaldas) */
   background-color: var(--azul);
   color: var(--blanco);
   transform: perspective(600px) rotateY(180deg);
 }
 
-.tarjeta:hover .frente {
+.tarjeta:hover .frente { /* al pasar el ratón, el frente gira y se esconde */
   transform: perspective(600px) rotateY(-180deg);
 }
 
-.tarjeta:hover .dorso {
+.tarjeta:hover .dorso { /* ... y el dorso gira hasta quedar de frente */
   transform: perspective(600px) rotateY(0deg);
 }
 
-.dorso a {
+.dorso a { /* enlace del dorso en blanco */
   color: var(--blanco);
   font-weight: 600;
 }
 
 /* ===== FRANJA HABLAMOS ===== */
 
-.hablamos {
+.hablamos { /* franja azul ¿Hablamos? con el texto y el botón en fila */
   background-color: var(--azul);
   color: var(--blanco);
   display: flex;
@@ -199,13 +199,13 @@ nav a.activo {
   border-radius: 8px;
 }
 
-.hablamos h2 {
+.hablamos h2 { /* quita el margen del título de la franja */
   margin: 0;
 }
 
 /* ===== PIE ===== */
 
-footer {
+footer { /* pie: fondo oscuro, enlaces, copyright y redes en fila */
   background-color: var(--texto);
   color: var(--blanco);
   display: flex;
@@ -215,24 +215,24 @@ footer {
   font-size: 14px;
 }
 
-footer a {
+footer a { /* enlaces del pie en blanco y sin subrayado */
   color: var(--blanco);
   text-decoration: none;
 }
 
-.redes {
+.redes { /* iconos de redes sociales en fila */
   gap: 16px;
   display: flex;
   align-items: center;
 }
 
-.redes a img {
+.redes a img { /* tamaño de los iconos de redes */
   width: 24px;
 }
 
 /* ===== SERVICIOS ===== */
 
-.intro {
+.intro { /* recuadro azul de introducción al principio de cada página */
   background-color: var(--azul);
   color: var(--blanco);
   margin: 32px 40px;
@@ -240,49 +240,49 @@ footer a {
   border-radius: 8px;
 }
 
-.intro h1 {
+.intro h1 { /* quita el margen superior del título de la intro */
   margin-top: 0;
 }
 
-.intro p {
+.intro p { /* párrafo de la intro más grande */
   font-size: 20px;
   margin-bottom: 0;
 }
 
-.servicio {
+.servicio { /* cada servicio: imagen y texto en fila (flexbox) */
   display: flex;
   gap: 40px;
   padding: 32px 40px;
   align-items: center;
 }
 
-.servicio img {
+.servicio img { /* imagen del servicio: mitad del ancho, recortada sin deformar */
   flex: 1;
   height: 300px;
   object-fit: cover;
   border-radius: 8px;
 }
 
-.servicio div {
+.servicio div { /* el texto del servicio ocupa la otra mitad */
   flex: 1;
 }
 
-.inverso {
+.inverso { /* invierte el orden (texto a la izquierda) para alternar los servicios */
   flex-direction: row-reverse;
 }
 
-.plataformas {
+.plataformas { /* sección de plataformas */
   padding: 32px 40px 64px;
 }
 
-.logos {
+.logos { /* rejilla de 5 logos (grid); reutilizada en Casos con .seis */
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 24px;
   align-items: center;
 }
 
-.logos img {
+.logos img { /* logos del mismo alto, sin deformarse (contain) */
   width: 100%;
   height: 60px;
   object-fit: contain;
@@ -290,23 +290,24 @@ footer a {
 
 /* ===== CONTACTO ===== */
 
-.columnas {
+.columnas { /* dos columnas: formulario (2 partes) y datos de contacto (1 parte) */
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 40px;
   padding: 32px 40px 64px;
 }
 
-.campo {
+.campo { /* cada campo: etiqueta encima y caja debajo */
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 16px;
 }
 
-.campo input,
+.campo input, /* cajas de texto, desplegables y área de texto */
 .campo select,
-.campo textarea {
+.campo textarea,
+.resumen-plan select {
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid var(--gris-borde);
@@ -314,31 +315,31 @@ footer a {
   font-size: 16px;
 }
 
-.campo label {
+.campo label { /* etiquetas en negrita */
   font-weight: 600;
 }
 
-.campo-check {
+.campo-check { /* casilla de verificación y su texto en fila */
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
 }
 
-button.boton {
+button.boton { /* quita el borde por defecto de los botones <button> */
   border: none;
   cursor: pointer;
   font-family: inherit;
   font-size: 16px;
 }
 
-.datos {
+.datos { /* recuadro de datos de contacto (aside) */
   border: 1px solid var(--gris-borde);
   border-radius: 8px;
   padding: 24px;
 }
 
-aside iframe {
+aside iframe { /* mapa de Google a todo el ancho del recuadro */
   width: 100%;
   height: 250px;
   border: 0;
@@ -346,39 +347,40 @@ aside iframe {
   margin-top: 24px;
 }
 
-.formulario {
+.formulario { /* formulario en dos columnas (grid) */
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 32px;
 }
 
-.completo {
+.completo { /* el elemento ocupa las dos columnas (de la primera a la última línea) */
   grid-column: 1 / -1;
 }
 
-button.completo {
+button.completo { /* el botón Enviar no se estira, queda a la izquierda */
   justify-self: start;
 }
 
-.datos h2 {
+.datos h2 { /* quita el margen superior del título del recuadro */
   margin-top: 0;
 }
 
-.campo .error {
+.campo .error,
+.resumen-plan .error { /* borde rojo en los campos con error (lo pone jQuery) */
   border-color: var(--error);
 }
 
-.aviso-error {
+.aviso-error { /* texto del aviso de errores en rojo */
   color: var(--error);
 }
 
-.aviso-exito {
+.aviso-exito { /* texto del aviso de envío correcto en verde */
   color: var(--exito);
 }
 
 /* ===== PLANES ===== */
 
-.planes {
+.planes { /* rejilla de 3 planes del mismo alto (grid) */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
@@ -386,7 +388,7 @@ button.completo {
   align-items: stretch;
 }
 
-.plan {
+.plan { /* cada plan: tarjeta con borde; columna con flexbox */
   border: 1px solid var(--gris-borde);
   border-radius: 8px;
   padding: 32px;
@@ -395,17 +397,17 @@ button.completo {
   flex-direction: column;
 }
 
-.plan .boton {
+.plan .boton { /* empuja el botón Contratar al final de la tarjeta */
   margin-top: auto;
   align-self: flex-start;
 }
 
-.destacado {
+.destacado { /* plan recomendado: borde azul más grueso */
   border: 2px solid var(--azul);
 }
 
-.etiqueta {
-  position: absolute;
+.etiqueta { /* etiqueta Recomendado en la esquina superior derecha */
+  position: absolute; /* absolute: se coloca respecto al .plan (position: relative) */
   top: 24px;
   right: 24px;
   background-color: var(--azul);
@@ -416,38 +418,38 @@ button.completo {
   font-weight: 600;
 }
 
-.precio {
+.precio { /* precio grande */
   font-size: 32px;
   font-weight: 700;
   margin: 8px 0 0;
 }
 
-.usuarios {
+.usuarios { /* texto de usuarios en gris */
   color: var(--gris-texto);
 }
 
 /* ===== CONTRATAR ===== */
 
-.migas {
+.migas { /* migas de pan (Planes > Contratar) */
   padding: 16px 40px 0;
   font-size: 14px;
 }
 
-.migas a {
+.migas a { /* enlace de las migas en azul */
   color: var(--azul);
 }
 
-.resumen {
+.resumen { /* recuadro del resumen del pedido */
   border: 1px solid var(--gris-borde);
   border-radius: 8px;
   padding: 24px;
 }
 
-.resumen h2 {
+.resumen h2 { /* quita el margen superior del título del resumen */
   margin-top: 0;
 }
 
-.resumen-plan {
+.resumen-plan { /* nombre del plan y precio en la misma fila, separados */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -455,43 +457,43 @@ button.completo {
   border-bottom: 1px solid var(--gris-borde);
 }
 
-.linea {
+.linea { /* cada línea del resumen: concepto a la izquierda, importe a la derecha */
   display: flex;
   justify-content: space-between;
 }
 
-.total {
+.total { /* total más grande y con línea encima */
   font-size: 24px;
   font-weight: 700;
   padding-top: 16px;
   border-top: 1px solid var(--gris-borde);
 }
 
-.formulario h2 {
+.formulario h2 { /* títulos de los grupos del formulario */
   font-size: 24px;
   margin-bottom: 8px;
 }
 
-aside a {
+aside a { /* enlaces del aside en azul */
   color: var(--azul);
 }
 
 /* ===== FAQ ===== */
 
-.faq {
+.faq { /* márgenes de la página de preguntas */
   padding: 0 40px 32px;
 }
 
-.faq h2 {
+.faq h2 { /* títulos de cada grupo de preguntas */
   font-size: 24px;
   margin: 32px 0 16px;
 }
 
-.pregunta {
+.pregunta { /* separación entre preguntas */
   margin-bottom: 16px;
 }
 
-.pregunta-titulo {
+.pregunta-titulo { /* botón de cada pregunta: ocupa todo el ancho, fondo gris */
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -507,15 +509,15 @@ aside a {
   cursor: pointer;
 }
 
-.pregunta-titulo::after {
+.pregunta-titulo::after { /* añade un + al final de la pregunta cerrada */
   content: "+";
 }
 
-.pregunta-titulo.abierta::after {
+.pregunta-titulo.abierta::after { /* cuando jQuery pone la clase abierta, el + cambia a − */
   content: "−";
 }
 
-.respuesta {
+.respuesta { /* la respuesta empieza oculta; jQuery la muestra con slideToggle */
   display: none;
   padding: 8px 24px;
   border: 1px solid var(--gris-borde);
@@ -525,97 +527,97 @@ aside a {
 
 /* ===== CASOS ===== */
 
-.casos{
+.casos{ /* rejilla de 3 casos de éxito (grid) */
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
     padding: 32px 40px;
 }
 
-.caso{
+.caso{ /* tarjeta de cada caso; overflow oculta lo que sobresale de las esquinas */
     background-color: var(--gris-claro);
     border-radius: 8px;
     overflow: hidden;
 }
 
-.caso img{
+.caso img{ /* foto del caso a todo el ancho, recortada sin deformar */
     width: 100%;
     height: 220px;
     object-fit: cover;
     display: block;
 }
 
-.caso-texto{
+.caso-texto{ /* relleno del texto del caso */
     padding: 24px 32px 32px;
 }
 
-.caso-texto h2{
+.caso-texto h2{ /* nombre del centro */
     font-size: 24px;
     margin: 0;
 }
 
-.caso-tipo{
+.caso-tipo{ /* tipo de centro en gris */
     color: var(--gris-texto);
     margin-top: 4px;
 }
 
-.dato{
+.dato{ /* cifra destacada grande y en azul */
     font-size: 40px;
     font-weight: 700;
     color: var(--azul);
     margin: 24px 0 0;
 }
 
-blockquote{
+blockquote{ /* testimonio en cursiva */
     margin: 24px 0;
     font-style: italic;
 }
 
-.autor{
+.autor{ /* autor del testimonio */
     font-size: 14px;
     font-weight: 600;
 }
 
-.seis{
+.seis{ /* variante de .logos con 6 columnas (centros que confían) */
     grid-template-columns: repeat(6, 1fr);
 }
 
-.seis img{
-    height: 90;
+.seis img{ /* logos de los centros que confían, todos a la misma altura */
+    height: 90px;
 }
 
 /* ===== SOBRE NOSOTROS ===== */
 
-.cifras, .rejilla, .galeria{
+.cifras, .rejilla, .galeria{ /* cifras, valores e instalaciones: rejillas de 3 columnas (grid) */
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
 } 
 
-.cifras{
+.cifras{ /* márgenes de las cifras */
     padding: 32px 40px;
 }
 
-.cifra, .valor{
+.cifra, .valor{ /* recuadros grises de cifras y valores */
     background-color: var(--gris-claro);
     border-radius: 8px;
     padding: 32px;
 }
 
-.cifra .dato{
+.cifra .dato{ /* quita el margen de la cifra dentro del recuadro */
     margin: 0;
 }
 
-.valores, .instalaciones{
+.valores, .instalaciones{ /* márgenes de las secciones de valores e instalaciones */
     padding: 32px 40px;
 }
 
-.valor h3{
+.valor h3{ /* título de cada valor */
     font-size: 20px;
     margin-bottom: 8px;
 }
 
-.galeria img{
+.galeria img{ /* fotos de instalaciones del mismo alto, recortadas sin deformar */
     width: 100%;
     height: 240px;
     object-fit: cover;

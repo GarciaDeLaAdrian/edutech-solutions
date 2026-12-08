@@ -27,7 +27,7 @@
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </nav>
-      <a href="contacto.html?motivo=solicitud-demo" class="boton">Solicitar demo</a>
+      <a href="contacto.html" class="boton">Solicitar demo</a>
     </header>
     <main>
       <nav class="migas">
@@ -119,13 +119,18 @@
           <div class="resumen">
             <h2>Resumen del pedido</h2>
             <div class="resumen-plan">
-              <strong id="nombre-plan">Plan Profesional</strong>
-              <a href="planes.html">Cambiar plan</a>
+              <label for="plan">Plan</label>
+              <select id="plan" name="plan">
+                <option value="">Selecciona un plan</option>
+                <option value="basico">Plan Básico</option>
+                <option value="profesional">Plan Profesional</option>
+                <option value="premium">Plan Premium</option>
+              </select>
             </div>
-            <p class="linea">Precio mensual <span id="precio">99,00 €</span></p>
-            <p class="linea">IVA (21 %) <span id="iva">20,79 €</span></p>
+            <p class="linea">Precio mensual <span id="precio">—</span></p>
+            <p class="linea">IVA (21 %) <span id="iva">—</span></p>
             <p class="linea total">
-              Total al mes <span id="total">119,79 €</span>
+              Total al mes <span id="total">—</span>
             </p>
 
             <div class="campo-check">
