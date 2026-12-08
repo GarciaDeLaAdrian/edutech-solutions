@@ -69,6 +69,7 @@ nav a.activo {
   border-radius: 8px;
   font-weight: 700;
   color: var(--texto);
+  display: inline-block;
 }
 
 .boton:hover {
@@ -84,6 +85,8 @@ nav a.activo {
   color: var(--azul);
   border: 2px solid var(--azul);
   margin-left: 12px;
+  display: inline-block;
+  margin-top: 8px;
 }
 
 /* ===== INICIO ===== */
